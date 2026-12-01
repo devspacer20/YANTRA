@@ -1,9 +1,11 @@
 # ytop
 
 **ytop — btop-inspired terminal task manager with tabs + popup mode.**
-Runs in any terminal. Pure Python **standard library + ncursesw**. **Zero pip
-installs.** Reads Linux `/proc` directly (no root needed to read). Single
-small package, easy to debug.
+Clean, **colored**, minimalistic terminal UI with **progressive disclosure**:
+a clean resting view, then **interact to pop up full info**. Runs in any
+terminal. Pure Python **standard library + ncursesw**. **Zero pip installs.**
+Reads Linux `/proc` directly (no root needed to read). Single small package,
+easy to debug.
 
 ```sh
 python3 -m ytop          # run the TUI (from this repo root)
@@ -20,9 +22,14 @@ pip install .            # then: ytop
 - **Memory:** RAM + swap + breakdown
 - **Disk:** per-device read/write rate + IOPS + filesystem usage
 - **Network:** per-interface down/up rate + totals + errors
-- **Popup overlay** mode; **detail popup** per process
+- **Progressive disclosure** (like a browser): minimal resting tab; **interact**
+  (`enter`/`d`, `D`, or click the active tab) → **boxed popup with full info**;
+  `P` global popup; `esc`/`q` back. Per-tab + per-process full detail.
+- **Colored** (not monotone): per-metric colors, level colors (ok/warn/crit),
+  accent, selected, titles; **boxed panels**, **history graphs** (block/area +
+  sparkline + braille widgets), meters, scrollbar. `NO_COLOR` + ASCII fallback.
 - **Theming** (default / mono / gruvbox / nord + overrides), **mouse**, **XDG
-  config**, `NO_COLOR`, ASCII fallback, `?` help, **man page**
+  config**, `?` help, **man page**
 
 ## Requirements
 
@@ -48,7 +55,7 @@ ytop [--refresh MS] [--tab NAME] [--sort KEY] [--filter STR] [--theme NAME]
 1-6 / h l / ← → / tab shift-tab   tabs          j ↓ / ↑ / g G / pgup pgdn  move
 s sort  S reverse-sort  i invert   c CPU  m MEM  p PID  n name
 / or f filter   t tree             x SIGTERM  K SIGKILL  k custom signal
-R renice        enter/d detail     P popup   r refresh   space pause   ? help   q quit
+R renice        enter/d full-info  D tab-popup  P popup  r refresh  space pause  ? help  q quit
 ```
 
 Mouse: click tab, click row, scroll wheel, double-click detail.

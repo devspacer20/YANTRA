@@ -38,7 +38,8 @@ DEFAULT_KEYMAP: dict[str, list[str]] = {
     "kill_kill": ["K", "C-x"],           # SIGKILL
     "kill_signal": ["k"],                # choose custom signal
     "renice": ["R"],
-    "detail": ["enter", "d"],            # per-process popup
+    "detail": ["enter", "d"],            # per-process / per-tab full popup
+    "tab_detail": ["D"],                # force tab-level full popup
     # popup mode
     "popup_toggle": ["P", "C-p"],        # overlay "running things"
     "popup_close": ["esc", "q"],

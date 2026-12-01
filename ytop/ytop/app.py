@@ -269,6 +269,12 @@ class App:
         if action == "popup_toggle":
             self._toggle_popup(); return
 
+        # progressive disclosure: interacting with a tab opens full-info popup
+        if action == "tab_detail":
+            self._open_tab_popup(); return
+        if action == "detail":
+            self._open_interactive(); return
+
         if self.tab != "processes":
             return
 
@@ -300,8 +306,7 @@ class App:
             if p:
                 self._enter_mode("renice", f"renice pid {p.pid} to [-20..19]: ", str(p.nice))
             return
-        if action == "detail":
-            self._open_detail(); return
+        # (detail handled above as progressive-disclosure popup)
 
     # -- tabs --
     def _switch_tab(self, delta: int) -> None:
@@ -459,6 +464,106 @@ class App:
                              f"{p.mem_percent:5.1f}% {p.name}")
         self.popup = {"title": f"running processes ({len(lines)})", "lines": lines, "scroll": 0}
 
+    def _open_interactive(self) -> None:
+        """Progressive disclosure: interacting opens full-info popup."""
+        if self.tab == "processes":
+            self._open_detail()
+        else:
+            self._open_tab_popup()
+
+    def _open_tab_popup(self) -> None:
+        snap = self.snapshot
+        if snap is None:
+            return
+        if self.tab == "processes":
+            self._open_detail(); return
+        lines: list = []
+        title = ""
+        if self.tab == "cpu":
+            title = "CPU — full"
+            c = snap.cpu
+            lines += [
+                (f"Total CPU  {c.total_percent:.1f}%", "cpu"),
+                (f"Load avg   {c.load1:.2f} {c.load5:.2f} {c.load15:.2f}", "warn"),
+                (f"Model      {c.model}", "text"),
+                (f"Core count {c.core_count}", "text"),
+                (f"Processes  {snap.process_count}", "text"),
+                (f"Threads    {snap.thread_count}", "text"),
+                ("", None), ("— per-core % —", "accent"),
+            ]
+            for i, u in enumerate(c.per_core):
+                mhz = c.mhz[i] if i < len(c.mhz) else None
+                lines.append((f"cpu{i:<3} {u:5.1f}%   {mhz:.0f} MHz" if mhz else f"cpu{i:<3} {u:5.1f}%",
+                              "ok" if u < 60 else "warn" if u < 85 else "crit"))
+            hist = self.history.get("cpu_total", [])
+            if hist:
+                lines += [("", None), (f"recent total: min {min(hist):.0f} max {max(hist):.0f} "
+                                        f"avg {sum(hist)/len(hist):.0f}", "dim")]
+        elif self.tab == "memory":
+            title = "Memory — full"
+            m = snap.mem
+            for k, v, role in [
+                ("Total", _hb(m.total), "text"), ("Used", f"{_hb(m.used)} ({m.used_percent:.1f}%)", "mem"),
+                ("Available", _hb(m.available), "ok"), ("Free", _hb(m.free), "text"),
+                ("Buffers", _hb(m.buffers), "dim"), ("Cached", _hb(m.cached), "dim"),
+                ("Shared", _hb(m.shared), "dim"),
+                ("Swap total", _hb(m.swap_total), "text"),
+                ("Swap used", f"{_hb(m.swap_used)} ({m.swap_percent:.1f}%)", "disk"),
+                ("Swap free", _hb(m.swap_free), "text"),
+            ]:
+                lines.append((f"{k:<12} {v}", role))
+            top = sorted(snap.processes, key=lambda p: p.rss_bytes, reverse=True)[:10]
+            lines += [("", None), ("— top by RSS —", "accent")]
+            for p in top:
+                lines.append((f"{p.pid:>7} {p.user:<10.10} {_hb(p.rss_bytes):>9}  {p.name}", "mem"))
+        elif self.tab == "disk":
+            title = "Disk — full"
+            lines.append(("— devices —", "accent"))
+            for d in snap.disks:
+                lines += [
+                    (f"{d.name}", "title"),
+                    (f"  read {_hbr(d.read_rate)}  write {_hbr(d.write_rate)}", "disk"),
+                    (f"  r-iops {d.reads_per_sec:.1f}  w-iops {d.writes_per_sec:.1f}  queued {d.ios_in_progress}", "dim"),
+                    (f"  total read {_hb(d.read_bytes_total)}  total write {_hb(d.write_bytes_total)}", "dim"),
+                ]
+            lines += [("", None), ("— filesystems —", "accent")]
+            for fs in snap.filesystems:
+                lines.append((f"{fs.mountpoint}  {fs.fstype}  "
+                              f"{_hb(fs.used)}/{_hb(fs.total)}  {fs.percent:.1f}%  avail {_hb(fs.free)}",
+                              "ok" if fs.percent < 60 else "warn" if fs.percent < 85 else "crit"))
+        elif self.tab == "network":
+            title = "Network — full"
+            for n in snap.nets:
+                lines += [
+                    (n.name + (f" [{n.state}]" if n.state else ""), "title"),
+                    (f"  down {_hbr(n.rx_rate)}  up {_hbr(n.tx_rate)}", "net"),
+                    (f"  total down {_hb(n.rx_total)}  up {_hb(n.tx_total)}", "dim"),
+                    (f"  packets rx {n.rx_packets} tx {n.tx_packets}  errs rx {n.rx_errs} tx {n.tx_errs}  "
+                     f"drop rx {n.rx_drop} tx {n.tx_drop}", "dim"),
+                ]
+                if n.mac or n.mtu or n.speed:
+                    lines.append((f"  mac {n.mac or '-'}  mtu {n.mtu or '-'}  speed {n.speed or '-'}", "dim"))
+        elif self.tab == "system":
+            title = "System — full"
+            s = snap.system; c = snap.cpu; m = snap.mem
+            for k, v in [
+                ("Hostname", s.hostname), ("OS", s.os_name), ("Kernel", s.kernel), ("Arch", s.arch),
+                ("Uptime", s.uptime_human), ("Boot time", str(s.boot_time)),
+                ("Load", f"{c.load1:.2f} {c.load5:.2f} {c.load15:.2f}"),
+                ("CPU model", s.cpu_model), ("CPUs", str(s.cpu_count)),
+                ("Total RAM", _hb(m.total)), ("Used RAM", _hb(m.used)), ("Available", _hb(m.available)),
+                ("Swap", f"{_hb(m.swap_used)}/{_hb(m.swap_total)}"),
+                ("Processes", str(snap.process_count)), ("Threads", str(snap.thread_count)),
+                ("Users", str(s.user_count)), ("ytop PID", str(self.self_pid)),
+                ("Refresh", f"{self.refresh_ms} ms"), ("Theme", self.theme.name),
+            ]:
+                lines.append((f"{k:<12} {v}", "text"))
+        else:
+            title = self.tab
+            lines = [("(no detail)", "dim")]
+
+        self.popup = {"title": title, "lines": lines, "scroll": 0}
+
     def _open_detail(self) -> None:
         p = self.selected_process()
         if p is None:
@@ -515,7 +620,11 @@ class App:
             for i, (key, label) in enumerate(_TABS_ORDER, start=1):
                 txt = f" {i} {label} "
                 if x <= mx < x + len(txt):
-                    self.tab = key; return
+                    if self.tab == key:
+                        self._open_tab_popup()   # click active tab -> full popup
+                    else:
+                        self.tab = key
+                    return
                 x += len(txt) + 1
             return
         if self.tab == "processes" and my >= 3:
@@ -663,3 +772,14 @@ _TABS_ORDER = (
     ("processes", "Processes"), ("cpu", "CPU"), ("memory", "Memory"),
     ("disk", "Disk"), ("network", "Network"), ("system", "System"),
 )
+
+
+# formatting helpers for popups
+def _hb(n: float) -> str:
+    from .render import human_bytes
+    return human_bytes(n)
+
+
+def _hbr(n: float) -> str:
+    from .render import human_rate
+    return human_rate(n)
