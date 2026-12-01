@@ -1,24 +1,6 @@
 # 🗓️ YANTRA — December 2026 Plans
 
-> A markdown conversion of [`DecemberPlans.txt`](DecemberPlans.txt) — original text preserved below, plus a full checklist with **much more**: milestones, extra tasks, and acceptance criteria.
-
----
-
-## 📄 Original Text (verbatim)
-
-```text
-So this is YANTRA , a simple company based repo that is here to serve the command line frsutrations in the day to day life of a linux user. We are here to make a change to the CLI, here we mean that this company is going to make a tons of resources built especially for Linux users.
-
-We are here to solve a huge problems in the CLI.
-So the day 2026-12-02 marks as a day where the plan of this cmopany had been made by a college student. Now wthout wasting any time lets make some plans for December.
-
-Todos:
-1. make a simple task manager ensipred by btop but with the tabs option so that the user will be able to switch the tabs and see the things that are running in pop-up way.
-2. a simple terminal named as YANTRA-terminal.
-3. a simple todo for the linux command line interface.
-```
-
-*(Note: the plain-text original also contains minor typos such as "frsutrations", "cmopany", "ensipred", "wthout", "huge problems" — the verbatim block above preserves the original text; typo-corrected versions appear in the structured sections below.)*
+> A markdown conversion of [`DecemberPlans.txt`](DecemberPlans.txt) — a full checklist with **much more**: milestones, extra tasks, and acceptance criteria.
 
 ---
 
