@@ -1,33 +1,32 @@
-# 🗓️ YANTRA — December 2026 Plans
-
-> A markdown conversion of [`DecemberPlans.txt`](DecemberPlans.txt) — a full checklist with **much more**: milestones, extra tasks, and acceptance criteria.
+# YANTRA — December 2026 Plans
 
 ---
 
-## 🎯 What Is YANTRA?
+## What Is YANTRA?
 
-**YANTRA** is a private co-operative company based on providing the best and cool open-source projects for your Linux environment — a company-based repo here to serve the command-line frstrations of day-to-day Linux users.
+**YANTRA** is a private co-operative company based on providing the best and cool open-source projects for your Linux environment — a company-based repo here to serve the command-line frustrations of day-to-day Linux users.
 
-- [ ] Company-based open-source repo for Linux users 🐧
-- [ ] Mission: make a change to the CLI
-- [ ] Build tons ofu resources built especially for Linux users
-- [ ] Solve huge problems in the CLI
-- [ ] Grow YANTRA into a co-op that ships quality tools consistently
-
----
-
-## 📅 Timeline
-
-- [x] **2026-12-02** — Day the plan of this company was made by a college student
-- [ ] Without wasting any time, make December plans (this document)
-- [ ] Kick off December goals
-- [ ] Review progress at end of December
+- Company-based open-source repo for Linux users
+- Mission: make a change to the CLI
+- Build tons of resources built especially for Linux users
+- Solve huge problems in the CLI
+- Grow YANTRA into a co-op that ships quality tools consistently
 
 ---
 
-## ✅ Todos (checklist)
+## Timeline
 
-### 1️⃣ Task manager — btop-inspired, with tabs
+- **2026-12-02** — The day this company's plan was made by a college student
+- Without wasting any time, make December plans (this document)
+- Kick off December goals
+- Review progress at end of December
+
+---
+
+## Todos (checklist)
+
+### 1. Task manager — btop-inspired, with tabs
+
 A simple task manager inspired by **btop**, but with a **tabs option** so users can switch tabs and see running things in a **pop-up way**.
 
 - [ ] Name the project
@@ -49,9 +48,10 @@ A simple task manager inspired by **btop**, but with a **tabs option** so users 
 - [ ] Mouse support
 - [ ] Config file (e.g. `~/.config/<name>/config.toml`)
 - [ ] Man page + `--help`
-- [ ] Package for common distros (deb / rpm / AUR / nix)
+- [ ] Package for common distros (deb / rpm / AUR / Nix)
 
-### 2️⃣ YANTRA-terminal
+### 2. YANTRA-terminal
+
 A simple terminal named **YANTRA-terminal**.
 
 - [ ] Name confirmed: **YANTRA-terminal**
@@ -76,7 +76,8 @@ A simple terminal named **YANTRA-terminal**.
 - [ ] Config file (`~/.config/YANTRA-terminal/...`)
 - [ ] Package for common distros
 
-### 3️⃣ Simple CLI todo
+### 3. Simple CLI todo
+
 A simple todo for the Linux command line interface.
 
 - [ ] Name the project
@@ -101,11 +102,12 @@ A simple todo for the Linux command line interface.
 
 ---
 
-## 🚀 Many More — Extra Ideas & Plans
+## Many More — Extra Ideas & Plans
 
 Beyond the three core todos, here is **much more** to make YANTRA shine:
 
-### 🧰 Product & Engineering
+### Product & Engineering
+
 - [ ] Create a shared design system / branding for YANTRA tools (logo, colors, icons)
 - [ ] Set up CI (build, test, lint) with GitHub Actions
 - [ ] Enforce formatting + linting (rustfmt / clang-format / etc.)
@@ -121,7 +123,8 @@ Beyond the three core todos, here is **much more** to make YANTRA shine:
 - [ ] Create a `yantra doctor` health-check command
 - [ ] Add `--version`, `--help`, and consistent exit codes everywhere
 
-### 👥 Community & Co-operative
+### Community & Co-operative
+
 - [ ] Write a `CONTRIBUTING.md`
 - [ ] Add a Code of Conduct
 - [ ] Choose a license (MIT / Apache-2.0 / GPL-3.0 / AGPL-3.0)
@@ -132,13 +135,15 @@ Beyond the three core todos, here is **much more** to make YANTRA shine:
 - [ ] Monthly roadmap reviews
 - [ ] Keep a public changelog
 
-### 📚 Learning & Growth (college-student-friendly)
+### Learning & Growth (college-student-friendly)
+
 - [ ] Write blog posts / devlogs for each milestone
 - [ ] Document "why" behind design decisions (ADRs)
 - [ ] Pair-programming sessions
 - [ ] Track progress in this `plans/` folder
 
-### 🐧 Linux Ecosystem Fit
+### Linux Ecosystem Fit
+
 - [ ] Respect XDG Base Directory spec
 - [ ] Support Wayland **and** X11
 - [ ] Respect `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_CACHE_HOME`
@@ -147,7 +152,8 @@ Beyond the three core todos, here is **much more** to make YANTRA shine:
 - [ ] systemd integration where sensible
 - [ ] Accessibility (screen readers, keyboard-only use)
 
-### 🧩 More Project Ideas (expand the "tons of resources")
+### More Project Ideas (expand the "tons of resources")
+
 - [ ] `yantra-clip` — clipboard manager CLI
 - [ ] `yantra-find` — friendly `find`/`fd` wrapper with previews
 - [ ] `yantra-grep` — friendly search with highlighting
@@ -185,7 +191,7 @@ Beyond the three core todos, here is **much more** to make YANTRA shine:
 
 ---
 
-## 🏁 December 2026 Milestones
+## December 2026 Milestones
 
 - [ ] **Week 1 (Dec 1–7):** Finalize plans, repo scaffolding, pick languages, names
 - [ ] **Week 2 (Dec 8–14):** Core MVP of CLI todo + first tab in task manager
@@ -195,22 +201,21 @@ Beyond the three core todos, here is **much more** to make YANTRA shine:
 
 ---
 
-## ✅ Definition of Done (per project)
+## Definition of Done (per project)
 
-- [ ] Feature works on Linux (at least one major distro)
-- [ ] `--help` output is clear
-- [ ] README with install + usage
-- [ ] Screenshots/demo
-- [ ] Tests pass in CI
-- [ ] Versioned release artifact
+- Feature works on Linux (at least one major distro)
+- `--help` output is clear
+- README with install + usage
+- Screenshots/demo
+- Tests pass in CI
+- Versioned release artifact
 
 ---
 
-## 🔗 Related
+## Related
 
-- [`DecemberPlans.txt`](DecemberPlans.txt) — original plain-text source
 - [`../README.md`](../README.md) — repo overview
 
 ---
 
-*Converted to Markdown on 2026-12-02 — generated from `plans/DecemberPlans.txt`, original file left untouched. Check boxes as you go!*
+*Check boxes as you go!*
