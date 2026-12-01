@@ -1,0 +1,32 @@
+name: ytop tests
+
+on:
+  push:
+    paths: ["ytop/**", ".github/workflows/ytop-test.yml"]
+  pull_request:
+    paths: ["ytop/**", ".github/workflows/ytop-test.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Byte-compile
+        working-directory: ytop
+        run: python -m py_compile ytop/*.py
+      - name: Tests
+        working-directory: ytop
+        run: python -m unittest discover -s tests
+      - name: Smoke (--once + json)
+        working-directory: ytop
+        run: |
+          python -m ytop --once --settle 0.1 >/dev/null
+          python -m ytop --once-json --settle 0.1 | python -m json.tool >/dev/null
+          python -m ytop --help >/dev/null
+          python -m ytop --version

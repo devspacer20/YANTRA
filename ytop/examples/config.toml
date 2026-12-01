@@ -1,0 +1,29 @@
+# ytop configuration. Copy to ~/.config/ytop/config.toml
+# (respects $XDG_CONFIG_HOME). Every key is optional; defaults shown.
+
+# ---- general ----
+refresh_ms = 1000          # live refresh interval (ms), min 100
+sort_key = "cpu"           # cpu|mem|pid|name|user|state|ppid|threads|command|io
+sort_reverse = true        # descending
+tab = "processes"          # processes|cpu|memory|disk|network|system
+theme = "default"          # default|mono|gruvbox|nord
+mouse = true
+color = true
+unicode = true             # block/sparkline glyphs; false = ASCII
+show_kernel_threads = true
+tree = false               # process tree view
+confirm_kill = true        # ask before sending a signal
+
+# ---- keymap overrides ----
+# action = "key". key examples: "q", "enter", "space", "tab", "up", "C-x",
+# "f1", "esc", "/", "K". See ytop/keys.py DEFAULT_KEYMAP for action names.
+[keymap]
+# quit = "Q"
+# kill_term = "x"
+# popup_toggle = "P"
+
+# ---- theme overrides (role = [foreground, background]) ----
+# colors: black red green yellow blue magenta cyan white default
+[theme_overrides]
+# cpu = ["green", "default"]
+# crit = ["red", "default"]

@@ -1,0 +1,138 @@
+.TH YTOP 1 "2026-12-02" "ytop 0.1.0" "ytop manual"
+.SH NAME
+ytop \- btop-inspired terminal task manager with tabs and popup mode
+.SH SYNOPSIS
+.B ytop
+.RI [ options ]
+.SH DESCRIPTION
+.B ytop
+is a terminal (TUI) system monitor and task manager for Linux. It reads
+.B /proc
+directly (no root needed to read) and shows live processes plus CPU, memory,
+disk, network, and system information across switchable tabs, with a popup
+overlay mode. It runs in any terminal. Pure Python standard library +
+ncursesw; no runtime dependencies.
+.SH OPTIONS
+.TP
+.B \-\-version
+Print version and exit.
+.TP
+.B \-\-refresh\ MS
+Refresh interval in milliseconds (default 1000, min 100).
+.TP
+.B \-\-tab\ NAME
+Initial tab: processes, cpu, memory, disk, network, system.
+.TP
+.B \-\-sort\ KEY
+Initial process sort: cpu, mem, pid, name, user, state, ppid, threads, command, io.
+.TP
+.B \-\-filter\ STR
+Initial process filter string.
+.TP
+.B \-\-theme\ NAME
+Color theme: default, mono, gruvbox, nord.
+.TP
+.B \-\-config\ PATH
+Config file (default ~/.config/ytop/config.toml).
+.TP
+.B \-\-no\-mouse
+Disable mouse support.
+.TP
+.B \-\-no\-color
+Disable color (also honors NO_COLOR).
+.TP
+.B \-\-no\-unicode
+ASCII-only glyphs.
+.TP
+.B \-\-no\-kernel\-threads
+Hide kernel threads.
+.TP
+.B \-\-tree
+Start in process-tree view.
+.TP
+.B \-\-list\-themes
+List themes and exit.
+.TP
+.B \-\-once
+Print one snapshot without the TUI and exit.
+.TP
+.B \-\-once\-json
+Print one snapshot as JSON and exit.
+.TP
+.B \-\-settle\ SEC
+Delay before \-\-once sampling so CPU%/rates are real (default 0.2).
+.SH KEYS
+.TP
+.B 1\-6 / h l / left right / tab shift\-tab
+Switch tabs.
+.TP
+.B j / up down / g G / pgup pgdn
+Move selection; scroll.
+.TP
+.B s S i
+Cycle sort; reverse-cycle; invert order.
+.TP
+.B c m p n
+Sort by CPU, memory, PID, name.
+.TP
+.B / f
+Filter processes (enter apply, esc clear).
+.TP
+.B t
+Toggle process tree.
+.TP
+.B x
+Send SIGTERM (asks to confirm).
+.TP
+.B K
+Send SIGKILL (asks to confirm).
+.TP
+.B k
+Send custom signal (name or number).
+.TP
+.B R
+Renice selected process.
+.TP
+.B enter d
+Per-process detail popup.
+.TP
+.B P
+Popup overlay of running processes.
+.TP
+.B r
+Force refresh.
+.TP
+.B space
+Pause/resume live updates.
+.TP
+.B ?
+Help.
+.TP
+.B q / Ctrl\-c
+Quit.
+.SH SIGNALS
+Sending a signal uses kill(2) with normal Unix permissions. You can signal
+your own processes; signaling others' processes requires root (CAP_KILL).
+ytop refuses to signal PID <= 1 and itself. Confirmation can be disabled with
+confirm_kill=false in the config.
+.SH CONFIG
+~/.config/ytop/config.toml (respects XDG_CONFIG_HOME). See
+examples/config.toml in the source tree. NO_COLOR is honored.
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+Disable color output.
+.TP
+.B XDG_CONFIG_HOME
+Base directory for config (~/.config/ytop/config.toml).
+.TP
+.B YTOP_PROC
+Override procfs root (default /proc).
+.SH FILES
+.I ~/.config/ytop/config.toml
+.SH SEE ALSO
+.BR btop (1),
+.BR htop (1),
+.BR ps (1),
+.BR kill (1),
+.BR proc (5)

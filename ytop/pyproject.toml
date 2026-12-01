@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytop"
+version = "0.1.0"
+description = "ytop — btop-inspired terminal task manager with tabs and popup mode. Runs in any terminal."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["tui", "system-monitor", "process", "btop", "htop", "task-manager"]
+classifiers = [
+    "Environment :: Console :: Curses",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+# No runtime dependencies. Pure standard library + ncursesw.
+
+[project.scripts]
+ytop = "ytop.cli:main"
+
+[tool.setuptools]
+packages = ["ytop"]
+
+[tool.setuptools.package-data]
+ytop = ["py.typed"]
