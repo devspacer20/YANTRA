@@ -54,7 +54,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--refresh", type=int, metavar="MS", help="refresh interval in ms (default 1000)")
-    p.add_argument("--tab", choices=TABS, help="initial tab")
+    p.add_argument("--tab", choices=TABS, help="initial tab / focused portion")
+    p.add_argument("--layout", choices=["dashboard", "focused"], default="dashboard",
+                   help="single-frame dashboard (default) vs full-screen focused tab")
     p.add_argument("--sort", dest="sort_key", help="initial sort key (cpu,mem,pid,name,...)")
     p.add_argument("--filter", dest="filter", help="initial process filter")
     p.add_argument("--theme", choices=theme_names(), help="color theme")
@@ -107,6 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     app = App(cfg, version=__version__, color=cfg.color and not args.no_color)
     app.unicode = cfg.unicode and not args.no_unicode
     app.mouse = cfg.mouse and not args.no_mouse
+    app.layout = args.layout
 
     def _curses_main(stdscr):
         app.run(stdscr)

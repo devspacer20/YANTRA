@@ -22,7 +22,8 @@ pip install .            # then: ytop
 - **Memory:** RAM + swap + breakdown
 - **Disk:** per-device read/write rate + IOPS + filesystem usage
 - **Network:** per-interface down/up rate + totals + errors
-- **Progressive disclosure** (like a browser): minimal resting tab; **interact**
+- **Single-frame dashboard** at launch: btop-style **grid of framed, colored portions** (cpu/mem/disk/net/proc/sys) in corners + center, basic info; `--layout focused` for one full portion.
+- **Progressive disclosure** (like a browser): minimal resting; **interact**
   (`enter`/`d`, `D`, or click the active tab) → **boxed popup with full info**;
   `P` global popup; `esc`/`q` back. Per-tab + per-process full detail.
 - **Colored** (not monotone): per-metric colors, level colors (ok/warn/crit),

@@ -59,6 +59,7 @@ class App:
 
         self.snapshot: SystemSnapshot | None = None
         self.tab = cfg.tab if cfg.tab in TABS else "processes"
+        self.layout = "dashboard"          # single-frame dashboard | focused
         self.paused = False
         self.running = True
 

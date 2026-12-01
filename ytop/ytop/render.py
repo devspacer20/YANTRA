@@ -114,27 +114,10 @@ def render(stdscr, app) -> None:
         bottom = h - app.footer_height
         content_h = max(2, bottom - top)
 
-        # one clean boxed panel; inner region inset by 1
-        title = _tab_title(app)
-        draw_box(stdscr, top, 0, content_h, w, theme.attr(cm, "border"),
-                 app.unicode, title=title, title_attr=theme.attr(cm, "title", cm.A_BOLD))
-        inner_top = top + 1
-        inner_h = max(1, content_h - 2)
-        inner_w = max(8, w - 2)
-        inner_x = 1
-
-        if app.tab == "processes":
-            _draw_processes(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
-        elif app.tab == "cpu":
-            _draw_cpu(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
-        elif app.tab == "memory":
-            _draw_memory(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
-        elif app.tab == "disk":
-            _draw_disk(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
-        elif app.tab == "network":
-            _draw_network(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
-        elif app.tab == "system":
-            _draw_system(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+        if getattr(app, "layout", "dashboard") == "dashboard":
+            _render_dashboard(stdscr, app, top, content_h, w, theme, cm)
+        else:
+            _render_focused(stdscr, app, top, content_h, w, theme, cm)
 
         _draw_footer(stdscr, app, h, w, theme, cm)
 
@@ -154,6 +137,66 @@ def render(stdscr, app) -> None:
             stdscr.refresh()
         except Exception:
             pass
+
+
+def _render_focused(stdscr, app, top, content_h, w, theme, cm) -> None:
+    # single full-screen portion (layout=focused)
+    title = _tab_title(app)
+    draw_box(stdscr, top, 0, content_h, w, theme.attr(cm, "border"),
+             app.unicode, title=title, title_attr=theme.attr(cm, "title", cm.A_BOLD))
+    inner_top = top + 1
+    inner_h = max(1, content_h - 2)
+    inner_w = max(8, w - 2)
+    inner_x = 1
+    if app.tab == "processes":
+        _draw_processes(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+    elif app.tab == "cpu":
+        _draw_cpu(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+    elif app.tab == "memory":
+        _draw_memory(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+    elif app.tab == "disk":
+        _draw_disk(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+    elif app.tab == "network":
+        _draw_network(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+    elif app.tab == "system":
+        _draw_system(stdscr, app, inner_top, inner_h, inner_w, inner_x, theme, cm)
+
+
+def _render_dashboard(stdscr, app, top, content_h, w, theme, cm) -> None:
+    from .layout import dashboard_layout
+    rects = dashboard_layout(w, content_h, app.tab)
+    uni = app.unicode
+    # draw smallest panels first so borders don't overwrite content; focused last
+    order = [n for n in rects if n != app.tab] + ([app.tab] if app.tab in rects else [])
+    for name in order:
+        r = rects[name]
+        focused = (name == app.tab)
+        battr = theme.attr(cm, "border", cm.A_BOLD) if focused else theme.attr(cm, "border")
+        tattr = theme.attr(cm, "title", cm.A_BOLD) if focused else theme.attr(cm, "dim", cm.A_DIM)
+        title = _PORTION_TITLES.get(name, name)
+        if focused:
+            title += " *"
+        draw_box(stdscr, top + r.y, r.x, r.h, r.w, battr, uni, title=title, title_attr=tattr)
+        ix = r.x + 1; iy = top + r.y + 1
+        iw = max(1, r.w - 2); ih = max(1, r.h - 2)
+        if name == "processes":
+            _draw_processes(stdscr, app, iy, ih, iw, ix, theme, cm)
+        elif name == "cpu":
+            _draw_cpu(stdscr, app, iy, ih, iw, ix, theme, cm)
+        elif name == "memory":
+            _draw_memory(stdscr, app, iy, ih, iw, ix, theme, cm)
+        elif name == "disk":
+            _draw_disk(stdscr, app, iy, ih, iw, ix, theme, cm)
+        elif name == "network":
+            _draw_network(stdscr, app, iy, ih, iw, ix, theme, cm)
+        elif name == "system":
+            _draw_system(stdscr, app, iy, ih, iw, ix, theme, cm)
+
+
+_PORTION_TITLES = {
+    "processes": "proc", "cpu": "cpu", "memory": "mem",
+    "disk": "disk", "network": "net", "system": "sys",
+}
 
 
 def _tab_title(app) -> str:
