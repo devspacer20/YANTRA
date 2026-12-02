@@ -1,0 +1,7 @@
+#!/bin/sh
+# Terminal launcher for karya. Works without installing the package.
+# Resolves the repository root (parent of this bin/ dir) and runs the module.
+set -eu
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$HERE/.." && pwd)
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m karya "$@"
